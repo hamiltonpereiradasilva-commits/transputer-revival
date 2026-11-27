@@ -1,0 +1,82 @@
+---
+const { locale = 'en' } = Astro.props;
+const pt = locale === 'pt';
+const t = (en: string, br: string) => pt ? br : en;
+---
+<section class="section progress" id="development-progress">
+<div class="shell">
+<div class="eyebrow">{t('Engineering update · 27 November 2026','Atualização de engenharia · 27 de novembro de 2026')}</div>
+<h2>{t('From concurrent code to graphical workstations','Do código concorrente às estações gráficas')}</h2>
+<div class="grid grid-2">
+<article class="card">
+<h3>OCCAM Visual Builder</h3>
+<p>{t('Native macOS T425-SIM, original INMOS toolchain and a structured visual editor with 27 block types. R5.2 passed all six native GUI tests; 33 compiler probes are conclusive. Runtime experiments for the advanced constructs are next.','T425-SIM nativo no macOS, toolchain original INMOS e editor visual estruturado com 27 tipos de blocos. R5.2 passou nos seis testes gráficos nativos; 33 provas do compilador são conclusivas. A execução dos construtos avançados é a próxima etapa.')}</p>
+<figure>
+<svg viewBox="0 0 680 420" role="img" aria-label="Conceptual OCCAM Form Designer" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="420" rx="6" fill="#e9edf2"/>
+<rect width="680" height="30" fill="#25364e"/>
+<g font-family="Arial,sans-serif" fill="#24364a">
+<text x="12" y="20" font-size="13" fill="white" font-weight="bold">OCCAM Visual Builder — Form Designer</text>
+<text x="12" y="47" font-size="12">File    Edit    Project    View    Build    Run    Debug</text>
+<rect x="8" y="56" width="123" height="282" rx="3" fill="white" stroke="#b9c3ce"/>
+<text x="18" y="74" font-size="12" font-weight="bold">{t('Components','Componentes')}</text>
+{['Pointer','Button','Label','TextBox','CheckBox','ComboBox','ListBox','Slider','Timer','Canvas','Chart'].map((n,i)=><g><rect x="15" y={84+i*22} width="109" height="19" rx="2" fill={i===1?'#dbeafe':'#f3f5f8'} stroke="#d5dce5"/><text x="25" y={97+i*22} font-size="11">{n}</text></g>)}
+<rect x="138" y="56" width="361" height="282" fill="#cdd5df"/>
+<rect x="159" y="77" width="318" height="236" fill="white" stroke="#8999ad"/>
+<rect x="159" y="77" width="318" height="25" fill="#355a83"/>
+<text x="170" y="94" font-size="12" fill="white">T425 {t('process control','controle de processos')}</text>
+<text x="180" y="125" font-size="13" font-weight="bold">{t('Event counter','Contador de eventos')}</text>
+<rect x="180" y="136" width="275" height="44" rx="3" fill="#f3f6fa" stroke="#bcc8d5"/>
+<text x="318" y="165" font-size="25" text-anchor="middle">0000</text>
+{[t('Start','Iniciar'),t('Stop','Parar'),'Reset'].map((n,i)=><g><rect x={180+i*94} y="193" width="87" height="28" rx="3" fill="#e4ebf4" stroke="#8195ae"/><text x={223+i*94} y="211" font-size="12" text-anchor="middle">{n}</text></g>)}
+<rect x="180" y="234" width="275" height="58" fill="#f8fafc" stroke="#cbd5e1"/>
+<path d="M190 280 H225 V268 H260 V256 H295 V245 H330 V238 H445" fill="none" stroke="#2563eb" stroke-width="2"/>
+<rect x="506" y="56" width="166" height="282" fill="white" stroke="#b9c3ce"/>
+<text x="516" y="75" font-size="12" font-weight="bold">{t('Properties','Propriedades')}</text>
+{[['Name','btnStart'],['Type','Button'],['Text',t('Start','Iniciar')],['X','20'],['Y','90'],['Enabled','TRUE']].map((p,i)=><g><rect x="512" y={85+i*21} width="154" height="21" fill={i%2===0?'#f1f5f9':'white'} stroke="#e2e8f0"/><text x="518" y={99+i*21} font-size="11">{p[0]}</text><text x="590" y={99+i*21} font-size="11">{p[1]}</text></g>)}
+<text x="516" y="231" font-size="12" font-weight="bold">{t('Events','Eventos')}</text>
+{['OnClick → start','OnPress → press','OnRelease → release'].map((n,i)=><text x="518" y={250+i*21} font-size="11" fill="#2563eb">{n}</text>)}
+<rect x="8" y="345" width="664" height="66" rx="3" fill="#172334"/>
+<text x="20" y="363" font-size="11" fill="#94a3b8">Console | Events | Processes | Diagnostics</text>
+<text x="20" y="383" font-size="12" fill="#86efac">T425-SIM: RUNNING</text>
+<text x="20" y="400" font-size="11" fill="#cbd5e1">Event: btnStart.OnClick → channel start</text>
+</g></svg>
+<figcaption>{t('Concept design — planned form designer, not a screenshot of the current application.','Concepção — designer de formulários planejado, não uma captura da aplicação atual.')}</figcaption>
+</figure>
+<h4>{t('Planned event architecture','Arquitetura de eventos planejada')}</h4>
+<svg viewBox="0 0 340 280" role="img" aria-label="Proposed event channels architecture">
+{['start','stop','reset'].map((n,i)=><g><rect x={5+i*115} y="8" width="100" height="32" rx="5" fill="#183b57" stroke="#60a5fa"/><text x={55+i*115} y="28" text-anchor="middle" font-size="12" fill="#fff">{n}</text><path d={`M${55+i*115} 40 V100`} stroke="#2dd4bf" stroke-width="2"/><text x={61+i*115} y="68" font-size="10" fill="currentColor">{n}</text></g>)}
+<rect x="5" y="100" width="330" height="48" rx="6" fill="#12463f" stroke="#2dd4bf"/><text x="170" y="120" text-anchor="middle" font-size="13" fill="white">OCCAM — ALT</text><text x="170" y="136" text-anchor="middle" font-size="11" fill="white">{t('Event selection through channels','Seleção de eventos por canais')}</text>
+<path d="M170 148 V174 M170 212 V238" stroke="currentColor"/>
+<rect x="60" y="174" width="220" height="38" rx="5" fill="#25364e" stroke="#94a3b8"/><text x="170" y="197" text-anchor="middle" font-size="12" fill="white">T425-SIM</text>
+<rect x="60" y="238" width="220" height="34" rx="5" fill="#183b57" stroke="#60a5fa"/><text x="170" y="259" text-anchor="middle" font-size="12" fill="white">{t('Interface update','Atualização da interface')}</text>
+</svg>
+<p>{t('The planned designer will bind buttons and other widgets to OCCAM channels, with application logic running on the Transputer rather than in host callbacks.','O designer planejado associará botões e outros componentes a canais OCCAM, com a lógica da aplicação executada no Transputer, não em callbacks do host.')}</p>
+</article>
+<article class="card">
+<h3>ESP32 VGA / ESP32-S3 Workstation</h3>
+<p>{t('A graphics and peripheral platform for Transputer Revival: VGA32 firmware, PS/2 keyboard and mouse services, P1 communications and USB storage.','Plataforma gráfica e de periféricos do Transputer Revival: firmware VGA32, serviços de teclado e mouse PS/2, comunicação P1 e armazenamento USB.')}</p>
+<svg viewBox="0 0 340 280" role="img" aria-label="Proposed graphics workstation topology">
+<g font-size="12" text-anchor="middle" fill="white">
+<rect x="95" y="8" width="150" height="38" rx="5" fill="#25364e" stroke="#94a3b8"/><text x="170" y="31">VGA 640 × 480</text>
+<rect x="85" y="75" width="170" height="42" rx="5" fill="#183b57" stroke="#60a5fa"/><text x="170" y="100">ESP32 VGA32</text>
+<rect x="5" y="75" width="70" height="42" rx="5" fill="#25364e"/><text x="40" y="92">PS/2</text><text x="40" y="106">I/O</text>
+<rect x="85" y="150" width="170" height="42" rx="5" fill="#12463f" stroke="#2dd4bf"/><text x="170" y="175">ESP32-S3 USB Host</text>
+<rect x="265" y="150" width="70" height="42" rx="5" fill="#25364e"/><text x="300" y="167">USB</text><text x="300" y="181">MSC</text>
+<rect x="85" y="230" width="170" height="42" rx="5" fill="#25364e" stroke="#94a3b8"/><text x="170" y="255">RP2040 / T425-SIM</text>
+</g><g fill="none" stroke="currentColor"><path d="M170 46 V75 M75 96 H85 M255 171 H265"/><path d="M170 117 V150 M170 192 V230" stroke-dasharray="5 4"/></g>
+</svg>
+<figcaption>{t('Proposed topology. Dashed links indicate integration still pending.','Topologia proposta. Linhas tracejadas indicam integração pendente.')}</figcaption>
+<h4>{t('Measured milestones','Marcos medidos')}</h4>
+<ul>
+<li>{t('VGA 640 × 480, 16-color firmware implemented; full physical graphics integration remains pending.','Firmware VGA 640 × 480, 16 cores implementado; integração gráfica física completa pendente.')}</li>
+<li>{t('E55: physical USB mass-storage test, 1 MiB read, SHA-256 matched.','E55: teste físico de armazenamento USB, leitura de 1 MiB, SHA-256 confirmado.')}</li>
+<li>{t('VGA-83: two bidirectional P1 sessions, zero invalid CRCs, over USB Serial/JTAG.','VGA-83: duas sessões P1 bidirecionais, zero CRC inválido, via USB Serial/JTAG.')}</li>
+</ul>
+<h4>{t('Next milestone','Próximo marco')}</h4>
+<p>{t('VGA-84: physical S3 USB Host to VGA32 communication, followed by graphics and input integration. T425 and Helios integration remains planned.','VGA-84: comunicação física S3 USB Host com VGA32, seguida da integração gráfica e de entrada. Integração T425 e Helios ainda planejada.')}</p>
+</article>
+</div></div></section>
+<style>
+.progress{border-block:1px solid var(--line)} .progress .grid{align-items:start} .progress svg{width:100%;height:auto;display:block;margin:1rem 0} .progress figure{margin:0} .progress figcaption{font-size:.85rem;opacity:.85} .progress li{margin:.5rem 0} .progress h4{margin-top:1.5rem}
+</style>

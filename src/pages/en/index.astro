@@ -5,7 +5,8 @@ import DevelopmentProgress from '../../components/DevelopmentProgress.astro';
 import LatestUpdates from '../../components/LatestUpdates.astro';
 import ArchitectureExplorer from '../../components/ArchitectureExplorer.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
-import { projects } from '../../data/project-status';
+import { terminalContent, terminalSlug } from '../../data/esp32-inmos-terminal';
+import { projectsPtEn as projects } from '../../data/project-status';
 import { lessons } from '../../data/content';
 ---
 <SiteLayout title="Learn, preserve, experiment" description="An independent educational and engineering portal for Transputer architecture." locale="en" alternates={{ en: '/en/', pt: '/pt/', de: '/de/', fr: '/fr/' }}>
@@ -25,6 +26,6 @@ import { lessons } from '../../data/content';
 </section>
 <section class="section"><div class="shell"><div class="eyebrow">A path through the machine</div><h2>Theory to evidence</h2><p>Every lesson can move from original architecture to primary documentation, modern implementation, experiment, measured evidence and exercises.</p><ArchitectureExplorer /></div></section>
 <section class="section"><div class="shell"><div class="eyebrow">Field notes</div><div class="grid grid-3">{lessons.map((lesson)=><article class="card"><h3>{lesson.title}</h3><p>{lesson.text}</p><a href="/en/learn/" class="mono">Open lesson →</a></article>)}</div></div></section>
-<section class="section"><div class="shell"><div class="eyebrow">Projects</div><h2>Small experiments, clear status.</h2><div class="grid grid-2">{projects.map((project)=><article class="card"><div style="display:flex;justify-content:space-between;gap:1rem;align-items:start"><h3>{project.name}</h3><StatusBadge status={project.status}/></div><p>{project.summary}</p><a href={`/en/projects/${project.slug}/`} class="mono">Project notes →</a></article>)}</div></div></section>
+<section class="section"><div class="shell"><div class="eyebrow">Projects</div><h2>Small experiments, clear status.</h2><div class="grid grid-2">{projects.map((project)=><article class="card"><div style="display:flex;justify-content:space-between;gap:1rem;align-items:start"><h3>{project.name}</h3><StatusBadge status={project.status}/></div><p>{project.slug === terminalSlug ? terminalContent.en.card : project.summary}</p><a href={`/en/projects/${project.slug}/`} class="mono">Project notes →</a></article>)}</div></div></section>
 </SiteLayout>
 <style>.hero{padding-top:6rem}.hero-grid{display:grid;gap:3rem;align-items:center}.hero-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1rem}.lead{font-size:1.15rem;max-width:53ch}@media(min-width:850px){.hero-grid{grid-template-columns:1fr 1fr}.hero{padding-top:8rem}}.permanent-links{border-block:1px solid var(--line);background:var(--surface,#101c22)}.permanent-links p{max-width:72ch}.permanent-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.5rem}.permanent-actions .button{display:inline-flex;min-height:48px;align-items:center;justify-content:center}</style>

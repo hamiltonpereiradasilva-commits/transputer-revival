@@ -1,0 +1,36 @@
+---
+import { terminalContent, terminalRelease, terminalRepository } from '../data/esp32-inmos-terminal';
+interface Props { locale: 'en' | 'pt'; }
+const { locale } = Astro.props;
+const copy = terminalContent[locale];
+---
+<p class="lead">{copy.description}</p>
+<div class="actions">
+  <a class="button" href={terminalRepository}>{copy.source}</a>
+  <a class="button" href={terminalRelease}>{copy.release}</a>
+</div>
+<section class="card">
+  <h2>{copy.architecture}</h2>
+  <ol class="signal-path" aria-label={copy.diagramLabel}>
+    {copy.diagram.map((stage) => <li>{stage}</li>)}
+  </ol>
+</section>
+<section class="card">
+  <h2>{copy.results}</h2>
+  <p>{copy.measured}</p>
+  <p>{copy.local}</p>
+  <p>{copy.boundary}</p>
+</section>
+<section class="card">
+  <h2>{copy.next}</h2>
+  <ul>{copy.pending.map((item) => <li>{item}</li>)}</ul>
+</section>
+<style>
+  .lead { font-size: 1.25rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0; }
+  .card { margin-top: 1rem; }
+  .signal-path { display: grid; gap: .8rem; padding-inline-start: 1.25rem; }
+  .signal-path li { padding: .6rem .7rem; border-left: 2px solid var(--cyan); }
+  .signal-path li:nth-child(-n+2) { border-left-style: dashed; border-left-color: var(--amber); }
+  li { line-height: 1.65; }
+</style>
